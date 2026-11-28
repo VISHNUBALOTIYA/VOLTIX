@@ -1,0 +1,12 @@
+strategy:
+  name: long_atm_straddle
+  status: research_only
+  underlying_universe:
+    - NIFTY
+    - SENSEX
+  entry_window_ist: "09:20-11:30"
+  normal_review_minutes: 25
+  maximum_holding_minutes: 60
+  overnight_holding: false
+  premium_difference_tolerances_percent: [5, 10, 15, 20]
+  note: Contract identity, prices, lot sizes, signals, and fills require authoritative data.

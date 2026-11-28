@@ -1,0 +1,10 @@
+app:
+  mode: research
+  display_timezone: Asia/Kolkata
+
+execution:
+  live_enabled: false
+
+storage:
+  database_path: data/voltix.sqlite3
+  log_path: logs/voltix.log
