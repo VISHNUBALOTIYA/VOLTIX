@@ -61,8 +61,6 @@ def render_page(page: str, config) -> None:
 def main() -> None:
     st.set_page_config(page_title="VOLTIX", page_icon="⚡", layout="wide", initial_sidebar_state="expanded")
     st.markdown("""<style>
-    [data-testid="stAppViewContainer"] { background: #0b1220; color: #e5e7eb; }
-    [data-testid="stSidebar"] { background: #111827; }
     [data-testid="stMetric"] { background: #172033; border: 1px solid #26334a; padding: 1rem; border-radius: .6rem; }
     </style>""", unsafe_allow_html=True)
     st.sidebar.title("⚡ VOLTIX")
