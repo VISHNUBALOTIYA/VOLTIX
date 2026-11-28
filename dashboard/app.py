@@ -32,12 +32,58 @@ def status(message: str = "Not connected — awaiting authoritative data") -> No
     st.info(message)
 
 
+def render_architecture() -> None:
+    """Render the Phase 1 research architecture without inventing live data."""
+    st.markdown(
+        """
+        <section class="architecture-panel">
+          <h2>VOLTIX Intelligence Architecture</h2>
+          <div class="architecture-grid">
+            <div class="architecture-card blue">
+              <h3>Price Action AI</h3>
+              <p>Structure, SMC, breakout, retest</p>
+            </div>
+            <div class="architecture-card green">
+              <h3>Volatility AI</h3>
+              <p>IV, VIX, Greeks, Gamma</p>
+            </div>
+            <div class="architecture-card sand">
+              <h3>Institutional Flow</h3>
+              <p>FII, DII, futures and OI</p>
+            </div>
+            <div class="architecture-card lavender">
+              <h3>Global Intelligence</h3>
+              <p>US, Asia, currencies, crude and news</p>
+            </div>
+          </div>
+          <div class="architecture-arrow">↓</div>
+          <div class="architecture-wide blue">
+            <h3>Multi-Factor Decision Engine</h3>
+            <p>Combines market context, volatility, price action and liquidity</p>
+          </div>
+          <div class="architecture-arrow">↓</div>
+          <div class="architecture-wide outline">
+            <h3>Five Strategy Engines</h3>
+            <p>NIFTY and SENSEX configurations</p>
+          </div>
+          <div class="architecture-arrow">↓</div>
+          <div class="architecture-wide green">
+            <h3>Risk Management and Execution</h3>
+            <p>Research and paper-ready foundation; live execution disabled</p>
+          </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_page(page: str, config) -> None:
     st.title(f"VOLTIX / {page}")
     st.caption("Intelligent Volatility Trading · local-first research platform")
     if page == "Overview":
         st.markdown("### Research foundation")
-        st.write("The dashboard is operational, but no market feed or trading integration is enabled.")
+        st.write("A clear view of the research modules and their safe execution boundary.")
+        render_architecture()
         cols = st.columns(3)
         cols[0].metric("Application mode", config.mode.upper())
         cols[1].metric("Live execution", "DISABLED")
@@ -61,7 +107,23 @@ def render_page(page: str, config) -> None:
 def main() -> None:
     st.set_page_config(page_title="VOLTIX", page_icon="⚡", layout="wide", initial_sidebar_state="expanded")
     st.markdown("""<style>
-    [data-testid="stMetric"] { background: #172033; border: 1px solid #26334a; padding: 1rem; border-radius: .6rem; }
+    .architecture-panel { background: #ffffff; border: 1px solid #d9dee8; border-radius: 18px; padding: 1.25rem; margin: 1rem 0 1.5rem; }
+    .architecture-panel h2 { color: #111827; font-size: 1.65rem; margin: 0 0 1rem; }
+    .architecture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .architecture-card, .architecture-wide { border-radius: 14px; padding: 1.1rem; color: #111827; }
+    .architecture-card { min-height: 7rem; }
+    .architecture-card h3, .architecture-wide h3 { font-size: 1.15rem; margin: 0 0 .45rem; }
+    .architecture-card p, .architecture-wide p { color: #4b5563; font-size: .98rem; line-height: 1.4; margin: 0; }
+    .architecture-wide { text-align: center; margin: 0 0 .1rem; }
+    .architecture-wide h3 { font-size: 1.3rem; }
+    .architecture-arrow { color: #4b5563; font-size: 1.8rem; line-height: 1.4; text-align: center; }
+    .blue { background: #eaf0ff; }
+    .green { background: #e2f4ef; }
+    .sand { background: #fbf0e3; }
+    .lavender { background: #f0eafa; }
+    .outline { background: #ffffff; border: 1px solid #d9dee8; }
+    [data-testid="stMetric"] { background: #ffffff; border: 1px solid #d9dee8; padding: 1rem; border-radius: .75rem; }
+    @media (max-width: 640px) { .architecture-grid { grid-template-columns: 1fr; } }
     </style>""", unsafe_allow_html=True)
     st.sidebar.title("⚡ VOLTIX")
     st.sidebar.caption("Research-first · Phase 0/1")
